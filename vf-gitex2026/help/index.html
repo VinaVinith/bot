@@ -1,1 +1,346 @@
-index.html
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telecom Oman - Test Homepage Mock</title>
+  <style>
+    :root{
+      --red:#d81f26;
+      --red-dark:#b5181e;
+      --bg:#f6f7fb;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --soft:#fff4f4;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#fff 0%, #fafafa 100%);
+    }
+    a{text-decoration:none;color:inherit}
+    .cookie{
+      background:#111827;color:#fff;font-size:14px;padding:10px 18px;text-align:center;
+    }
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:14px 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand-mark{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
+    .nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#374151}
+    .nav .drop::after{content:"▾";margin-left:6px;color:var(--red)}
+    .lang{display:flex;gap:10px;font-size:14px;color:#374151;align-items:center}
+    .lang span{padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--red);font-weight:700}
+    .hero{padding:24px;max-width:1280px;margin:0 auto}
+    .hero-grid{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:18px;min-height:440px;
+    }
+    .slide{
+      border-radius:28px;overflow:hidden;position:relative;color:#fff;min-height:220px;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+    .slide.big{min-height:440px}
+    .slide::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(135deg, rgba(24,24,24,.15), rgba(24,24,24,.55));
+      z-index:1;
+    }
+    .slide .img{
+      position:absolute;inset:0;background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,.22), transparent 22%),
+        radial-gradient(circle at 75% 40%, rgba(255,255,255,.12), transparent 18%),
+        linear-gradient(135deg, #d9252a, #7c0f15);
+      transform:scale(1.02);
+    }
+    .slide.alt .img{background:linear-gradient(135deg,#111827,#2d3748 55%, #d81f26)}
+    .slide.third .img{background:linear-gradient(135deg,#8c1218,#ef4444)}
+    .slide-content{
+      position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:30px;
+      max-width:75%;
+    }
+    .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-bottom:8px}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:48px;line-height:1.05;margin-bottom:12px}
+    .slide-content p{font-size:17px;max-width:520px;line-height:1.5;color:rgba(255,255,255,.92);margin-bottom:20px}
+    .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;
+      font-weight:700;border:1px solid transparent;transition:.2s ease;font-size:14px;
+    }
+    .btn.primary{background:#fff;color:var(--red)}
+    .btn.primary:hover{transform:translateY(-1px)}
+    .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.08)}
+    .side-stack{display:grid;gap:18px}
+    .section{max-width:1280px;margin:0 auto;padding:0 24px 28px}
+    .quick-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(0,0,0,.04);
+    }
+    .card .icon{width:42px;height:42px;border-radius:14px;background:var(--soft);color:var(--red);display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+    .card h3{font-size:18px;margin-bottom:8px}
+    .card p{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+    .card .link{color:var(--red);font-weight:700;font-size:14px}
+    .headline{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:26px 0 14px}
+    .headline h2{font-size:28px}
+    .headline p{color:var(--muted);max-width:720px;line-height:1.5}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 20px rgba(0,0,0,.04)}
+    .plan .tag{display:inline-block;background:var(--soft);color:var(--red);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px}
+    .plan h3{font-size:24px;margin-bottom:6px}
+    .price{font-size:38px;font-weight:800;margin:10px 0 6px}
+    .list{margin:16px 0 20px;padding:0;list-style:none}
+    .list li{padding:8px 0;border-bottom:1px dashed #eee;color:#374151}
+    .list li:last-child{border-bottom:none}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .promo{border-radius:24px;overflow:hidden;position:relative;min-height:220px;color:#fff}
+    .promo .bg{position:absolute;inset:0;background:linear-gradient(135deg,#d81f26,#7f1319)}
+    .promo.dark .bg{background:linear-gradient(135deg,#111827,#374151)}
+    .promo-content{position:relative;z-index:1;padding:24px;max-width:70%;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+    .promo h3{font-size:26px;margin-bottom:10px}
+    .promo p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.92);margin-bottom:18px}
+    .download{
+      display:grid;grid-template-columns:1fr .9fr;gap:16px;align-items:stretch;
+    }
+    .form input, .form select{
+      width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;margin-top:8px;background:#fff;
+    }
+    .field{margin-bottom:14px}
+    .footer{background:#0f172a;color:#e5e7eb;padding:28px 24px 18px;margin-top:24px}
+    .footer .inner{max-width:1280px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:18px}
+    .footer h4{margin-bottom:10px;color:#fff}
+    .footer a,.footer p{display:block;color:#cbd5e1;font-size:14px;line-height:1.9}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:18px;padding-top:14px;font-size:13px;color:#94a3b8}
+    .rtl-note{font-size:13px;color:#6b7280;margin-top:8px}
+    @media (max-width: 1050px){
+      .hero-grid,.quick-cards,.plans,.split,.download,.footer-grid{grid-template-columns:1fr}
+      .slide-content{max-width:100%}
+      h1{font-size:38px}
+    }
+  </style>
+</head>
+<body>
+    
+<script type="text/javascript" charset="utf-8">
+  (function (g, e, n, es, ys) {
+    g['_genesysJs'] = e;
+    g[e] = g[e] || function () {
+      (g[e].q = g[e].q || []).push(arguments)
+    };
+    g[e].t = 1 * new Date();
+    g[e].c = es;
+    ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8'; document.head.appendChild(ys);
+  })(window, 'Genesys', 'https://apps.mypurecloud.de/genesys-bootstrap/genesys.min.js', {
+    environment: 'prod-euc1',
+    deploymentId: '709337cc-280c-4e43-a686-ee538f47e727'
+  });
+</script>
+</script>
+
+  <div class="cookie">We use cookies to improve your browsing experience. This is a test-only mock page.</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div>Telecom Oman</div>
+        <div style="font-size:12px;color:#6b7280;font-weight:400">Test Homepage Mock</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="drop" href="#">Personal</a>
+      <a class="drop" href="#">Business</a>
+      <a class="drop" href="#">Plans</a>
+      <a class="drop" href="#">Shop</a>
+      <a class="drop" href="#">Services</a>
+      <a class="drop" href="#">Support</a>
+      <a href="#">Locations</a>
+    </nav>
+    <div class="lang"><span>EN</span><a href="#">AR</a></div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-grid">
+      <section class="slide big">
+        <div class="img"></div>
+        <div class="slide-content">
+          <div class="eyebrow">Summer Offer</div>
+          <h1>More data, more freedom for your summer.</h1>
+          <p>Enjoy a refreshed plan experience with extra value, flexible add-ons, and simple self-service options.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#">Explore offers</a>
+            <a class="btn ghost" href="#">Learn more</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="side-stack">
+        <section class="slide alt" style="min-height:211px">
+          <div class="img"></div>
+          <div class="slide-content">
+            <div class="eyebrow">BLACK Plans</div>
+            <h2 style="font-size:28px;margin-bottom:10px">New standards for postpaid customers.</h2>
+            <div class="btn-row"><a class="btn primary" href="#">Subscribe now</a></div>
+          </div>
+        </section>
+        <section class="slide third" style="min-height:211px">
+          <div class="img"></div>
+          <div class="slide-content">
+            <div class="eyebrow">RED Plans</div>
+            <h2 style="font-size:28px;margin-bottom:10px">Built for all the data and minutes you need.</h2>
+            <div class="btn-row"><a class="btn primary" href="#">See plans</a></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <section class="section">
+    <div class="quick-cards">
+      <div class="card"><div class="icon">SIM</div><h3>Get a SIM</h3><p>Start a new connection with simple activation and quick delivery.</p><a class="link" href="#">Get started</a></div>
+      <div class="card"><div class="icon">MNP</div><h3>Bring your number</h3><p>Keep your existing number and switch with minimal steps.</p><a class="link" href="#">Check eligibility</a></div>
+      <div class="card"><div class="icon">INT</div><h3>International Calls</h3><p>Stay connected abroad with easy international calling options.</p><a class="link" href="#">View rates</a></div>
+      <div class="card"><div class="icon">LOC</div><h3>Our Locations</h3><p>Find stores, service points, and support locations near you.</p><a class="link" href="#">Find a store</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="headline">
+      <div>
+        <h2>Featured plans</h2>
+        <p>Mock plan tiles for testing responsive layout, CTA placement, and multilingual content flow.</p>
+      </div>
+      <a class="link" href="#" style="font-weight:700;color:var(--red)">View all plans</a>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="tag">Popular</div>
+        <h3>Starter</h3>
+        <div class="price">OMR 10</div>
+        <div style="color:var(--muted)">Monthly</div>
+        <ul class="list">
+          <li>10 GB data</li>
+          <li>200 minutes</li>
+          <li>50 SMS</li>
+        </ul>
+        <a class="btn primary" href="#" style="background:var(--red);color:#fff">Choose plan</a>
+      </div>
+      <div class="plan">
+        <div class="tag">Best value</div>
+        <h3>Plus</h3>
+        <div class="price">OMR 20</div>
+        <div style="color:var(--muted)">Monthly</div>
+        <ul class="list">
+          <li>25 GB data</li>
+          <li>Unlimited minutes</li>
+          <li>100 SMS</li>
+        </ul>
+        <a class="btn primary" href="#" style="background:var(--red);color:#fff">Choose plan</a>
+      </div>
+      <div class="plan">
+        <div class="tag">Premium</div>
+        <h3>Unlimited</h3>
+        <div class="price">OMR 35</div>
+        <div style="color:var(--muted)">Monthly</div>
+        <ul class="list">
+          <li>Unlimited data</li>
+          <li>Unlimited minutes</li>
+          <li>Roaming add-ons</li>
+        </ul>
+        <a class="btn primary" href="#" style="background:var(--red);color:#fff">Choose plan</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div class="promo">
+        <div class="bg"></div>
+        <div class="promo-content">
+          <div class="eyebrow">App Download</div>
+          <h3>Download the My Telecom app</h3>
+          <p>Manage your account, track usage, and get offers anytime from the app.</p>
+          <div class="btn-row"><a class="btn primary" href="#">Download now</a></div>
+        </div>
+      </div>
+      <div class="promo dark">
+        <div class="bg"></div>
+        <div class="promo-content">
+          <div class="eyebrow">Visitor Plans</div>
+          <h3>Stay connected while visiting Oman.</h3>
+          <p>Choose travel-friendly packages designed for roaming, calls, and data access.</p>
+          <div class="btn-row"><a class="btn primary" href="#">More details</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="headline">
+      <div>
+        <h2>Download link form</h2>
+        <p>Placeholder form to mimic the app-link capture section used for testing validation and field behavior.</p>
+      </div>
+    </div>
+    <div class="download">
+      <div class="card">
+        <h3 style="font-size:24px;margin-bottom:10px">SIM or eSIM</h3>
+        <p>Enter your details to receive the app download link by SMS.</p>
+        <div class="form" style="margin-top:16px">
+          <div class="field"><label>Country code<select><option>+968 Oman</option><option>+971 UAE</option><option>+966 KSA</option></select></label></div>
+          <div class="field"><label>Mobile number<input type="text" placeholder="Enter your number"></label></div>
+          <div class="field"><label>Email<input type="email" placeholder="name@example.com"></label></div>
+          <a class="btn primary" href="#" style="background:var(--red);color:#fff">Submit</a>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(135deg,#fff,#fff8f8)">
+        <div style="font-size:26px;font-weight:800">Thank you</div>
+        <p>We have sent you an SMS. Download the app and get started with your services.</p>
+        <div class="rtl-note">Arabic-ready layout test area included in this mock for UI validation.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer-grid">
+        <div>
+          <h4>About us</h4>
+          <p>Test homepage mock created for UX and functional testing.</p>
+          <p>Contact: support@example.com</p>
+        </div>
+        <div>
+          <h4>My Account</h4>
+          <a href="#">Login</a>
+          <a href="#">My services</a>
+          <a href="#">Usage</a>
+        </div>
+        <div>
+          <h4>Offers</h4>
+          <a href="#">Plans</a>
+          <a href="#">Add-ons</a>
+          <a href="#">Roaming</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Help center</a>
+          <a href="#">Store locator</a>
+          <a href="#">Report issue</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookie notice</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Telecom Oman — Mock page for testing only.</div>
+    </div>
+  </footer>
+</body>
+</html>
